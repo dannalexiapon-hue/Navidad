@@ -1,0 +1,1437 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Navidad</title>
+    <link rel="icon" type="image/png" href="./assets/althia1.jpeg"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&display=swap" rel="stylesheet">  <style>
+
+
+
+    body {
+       font-family: 'Bodoni Moda', serif;
+    }
+
+  #boton {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+
+    /*background-image: url('./assets/cementerio_hd.jpg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;*/
+
+    font-family: 'Bodoni Moda', serif;
+    color: #f5e6c8;
+    font-size: 50px;
+    text-shadow: 2px 2px 6px black;
+}
+
+    #activ {
+        color: orange;
+        font-family: 'Nosifer', cursive;
+    }
+
+</style>
+</head>
+<body>
+
+
+
+<!--Boton para activar el pointerlock-->
+  <div id="boton">
+    Para comenzar da clic en + para activar <p id="activ">(  +   )</p>Mira al rededor usando el mouse, <br>pulsa Esc para parar<br> ,seleccionar a los humanitos y los perritos
+  </div>
+    <!--Representa el contenido de un documento HTML-->
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap">
+    {
+      "imports": {
+        "three": "./js/three.module.js",
+        "three/PointerLockControls": "./js/PointerLockControls.js",
+        "three/interactive": "./js/three.interactive.js"
+      }
+    }
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+ // 📚  Librerías importadas 
+      import * as THREE from 'three';
+        import { InteractionManager } from 'three/interactive';
+        import { TWEEN } from './js/tween.module.min.js';
+        import { PointerLockControls } from 'three/PointerLockControls'; 
+
+
+import arbol1 from"./props/arbol.js"
+import personajee from"./props/personaje2.js"
+import perso1 from"./props/personaje.js"
+import  EO1 from"./props/pinata.js"
+import  pinatita from"./props/pinata2.js"
+import reyesMagos from"./props/reyes.js"
+import faro1 from"./props/faro.js"
+import iglesiaf from"./props/catedral.js"
+import comedor from"./props/mesa.js"
+import luces from"./props/luces.js"
+import E11 from"./props/corona.js"
+import E18 from"./props/regalo.js"
+import E19 from"./props/regalo1.js"
+import E20 from"./props/regalo2.js"
+import E21 from"./props/regalo3.js"
+import coheteNavidad from"./props/cohetes.js"
+import estrellaBelen from"./props/belen.js"
+import naci from"./props/nacimiento.js"
+import dulces from"./props/dulces.js"
+import centroNavidad from"./props/centro de mesa.js"
+import E09 from"./props/varita.js"
+import banco from"./props/bannco.js"
+import nochebuena from"./props/nochebuena.js"
+import personajeuno from"./props/personajeuno1 (1).js"
+import personajedos from"./props/personajedo2 (1).js"
+import sentado from"./props/sentado.js"
+import sentadodos from"./props/sentado2.js"
+import perrito from"./props/perrito.js"
+
+////comidaa
+import pozole1 from"./props/pozole.js"
+import tamal from"./props/tamal.js"
+import vaso from"./props/vaso.js"
+import fruta from"./props/fruta.js"
+import molef from"./props/mole.js"
+import comidita from"./props/comidita.js"
+import ESC10 from"./props/botellaTequila.js"
+import tazaChocolate from"./props/chocolate.js"
+import mesaNavidad from"./props/cubiertos.js"
+import ollitaNavidad from"./props/ponche.js"
+import persone from"./props/personajesen.js"
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+        var renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById('myCanvas'),
+        antialias: true,
+      });
+      renderer.setPixelRatio(window.decivePixelRatio);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0xf0048a);
+
+       // 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+      var scene = new THREE.Scene();
+
+         //🎥🎥 Agregar una cámara de perspectiva
+  
+           // Configuración de cámara y escenario //
+
+        var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, .1, 200000);
+    camera.position.set(0, 10000, 15000);
+
+        // Agregar el pointlock //
+        var controls = new PointerLockControls( camera, renderer.domElement );
+        document.getElementById('activ').onclick=()=>{
+          controls.lock()
+        }
+        controls.addEventListener( 'lock', function () {
+          boton.style.display = 'none';
+        } );
+        controls.addEventListener( 'unlock', function () {
+          boton.style.display = '';
+        } );
+
+        ////////////// Añadir interactionManager //
+        var interactionManager = new InteractionManager(
+          renderer,
+          camera,
+          renderer.domElement
+        );
+
+        var scene =new THREE.Scene();
+      
+      //Settings de la cámara
+      camera.position.set(0, 2000, 12000);
+
+ const sizes = {
+width: window.innerWidth,
+height: window.innerHeight,
+};
+
+const canvas = document.getElementById('myCanvas');
+// Evento que se ejecutará al redimensionar 'resize' nuestra ventana
+window.addEventListener('resize', () => {
+
+sizes.width = window.innerWidth;
+sizes.height = window.innerHeight;
+// Actualización de los valores en la cámara como la relación-aspecto y la
+//matriz de proyección.
+camera.aspect = sizes.width / sizes.height;
+camera.updateProjectionMatrix();
+// Aplicando al render el nuevo tamaño del 'viewport'
+renderer.setSize(sizes.width, sizes.height);
+});
+
+/// =====================================
+// MUSICA DE FONDO
+// =====================================
+
+const listener = new THREE.AudioListener();
+camera.add(listener);
+
+const musica = new THREE.Audio(listener);
+const audioLoader = new THREE.AudioLoader();
+
+let musicaLista = false;
+let musicaPausada = false;
+
+audioLoader.load('./assets/Burrito Sabanero (Instrumental).mp3', function(buffer) {
+
+    musica.setBuffer(buffer);
+    musica.setLoop(true);
+    musica.setVolume(0.5);
+
+    musicaLista = true;
+
+});
+
+// =====================================
+// INICIAR O REANUDAR CON UN CLIC
+// =====================================
+
+document.addEventListener('click', function() {
+
+    if (musicaLista && musicaPausada) {
+
+        musica.play();
+        musicaPausada = false;
+
+    } else if (musicaLista && !musica.isPlaying) {
+
+        musica.play();
+
+    }
+
+});
+
+// =====================================
+// PAUSAR CON UNA SOLA TECLA ESC
+// =====================================
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.code === 'Escape' && musica.isPlaying) {
+
+        musica.pause();
+        musicaPausada = true;
+
+    }
+
+});
+
+//TEXTURAS
+var loader = new THREE.TextureLoader();
+var bgTexture = loader.load('./assets/fondo2.jpeg');
+scene.background=bgTexture;
+///  💫💢🐭🐭 LUCES
+
+var light3 = new THREE.HemisphereLight(0xffffff, 0x888888, 0.4);
+scene.add(light3);
+
+// Piso
+var geometry0 = new THREE.BoxGeometry(20000, 1, 20000);
+var texture01 = new THREE.TextureLoader().load("./assets/nieve2.jpeg");
+var material01 = new THREE.MeshLambertMaterial({
+    map: texture01
+});
+var mesh0 = new THREE.Mesh(geometry0, material01);
+mesh0.position.set(0, 0, 0);
+mesh0.receiveShadow = true;
+scene.add(mesh0);
+
+
+///estrella
+const e=estrellaBelen({X:-20,Y:0,Z:-20});
+scene.add(e);
+e.position.set(5000,8000,-8000);
+//e.rotation.y =Math.PI/2;
+e.scale.set(200,200,200);
+
+//// reyees magos
+
+const w1=reyesMagos({X:-20,Y:0,Z:-20});
+scene.add(w1);
+w1.position.set(-4000,7,-6000);
+w1.scale.set(200,200,200);
+
+
+
+//////faros
+const far1=faro1({X:-20,Y:0,Z:-20});
+scene.add(far1);
+far1.position.set(-7000, 0, -1890);
+far1.scale.set(800, 1200, 800);
+far1.castShadow = true;
+
+const far2=faro1({X:-20,Y:0,Z:-20});
+scene.add(far2);
+far2.position.set(7000, 0, -1890);
+far2.rotation.y = Math.PI ;
+far2.scale.set(800, 1200, 800);
+far2.castShadow = true;
+
+const far3=faro1({X:-20,Y:0,Z:-20});
+scene.add(far3);
+far3.position.set(7000, 0, 4100);
+far3.rotation.y = Math.PI ;
+far3.scale.set(800, 1200, 800);
+far3.castShadow = true;
+
+const far4=faro1({X:-20,Y:0,Z:-20});
+scene.add(far4);
+far4.position.set(-7000, 0, 4100);
+far4.scale.set(800, 1200, 800);
+far4.castShadow = true;
+
+
+
+const casa1=iglesiaf({X:-20,Y:0,Z:-20});
+scene.add(casa1);
+casa1.position.set(-8000, 5, -5000);
+casa1.rotation.y = Math.PI / 2;
+casa1.scale.set(800, 800, 400);
+
+const casa2=iglesiaf({X:-20,Y:0,Z:-20});
+scene.add(casa2);
+casa2.position.set(8000, 5, -5000);
+casa2.rotation.y = Math.PI / -2;
+casa2.scale.set(800, 800, 400);
+
+const casa3=iglesiaf({X:-20,Y:0,Z:-20});
+scene.add(casa3);
+casa3.position.set(8000, 5,1200);
+casa3.rotation.y = Math.PI / -2;
+casa3.scale.set(800, 800, 400);
+
+const casa4=iglesiaf({X:-20,Y:0,Z:-20});
+scene.add(casa4);
+casa4.position.set(-8000, 5, 1200);
+casa4.rotation.y = Math.PI / 2;
+casa4.scale.set(800, 800, 400);
+
+const casa5=iglesiaf({X:-20,Y:0,Z:-20});
+scene.add(casa5);
+casa5.position.set(-8000, 5, 7000);
+casa5.rotation.y = Math.PI / 2;
+casa5.scale.set(800, 800, 400);
+
+const casa6=iglesiaf({X:-20,Y:0,Z:-20});
+scene.add(casa6);
+casa6.position.set(8000, 5, 7000);
+casa6.rotation.y = Math.PI / -2;
+casa6.scale.set(800, 800, 400);
+
+
+/////mesitaa
+const mesita=comedor({X:-20,Y:0,Z:-20});
+scene.add(mesita);
+mesita.position.set(0, 0, 5000);
+mesita.rotation.y = Math.PI / -2;
+mesita.scale.set(300, 300, 300);
+
+var geometry1 = new THREE.BoxGeometry(800, 0.4, 6800);
+var texture11 = new THREE.TextureLoader().load("./assets/mantel.jpeg");
+var material11 = new THREE.MeshLambertMaterial({
+    map: texture11
+});
+var mesita1 = new THREE.Mesh(geometry1, material11);
+mesita1.position.set(0, 1300, 5000);
+mesita1.receiveShadow = true;
+scene.add(mesita1);
+
+
+var geometry1 = new THREE.BoxGeometry(800, 0.4, 600);
+var texture11 = new THREE.TextureLoader().load("./assets/mantel.jpeg");
+var material11 = new THREE.MeshLambertMaterial({
+    map: texture11
+});
+var mesita2 = new THREE.Mesh(geometry1, material11);
+mesita2.position.set(0, 1000, 8400);
+mesita2.rotation.x = Math.PI / -2;
+mesita2.receiveShadow = true;
+scene.add(mesita2);
+
+var geometry1 = new THREE.BoxGeometry(800, 0.4, 600);
+var texture11 = new THREE.TextureLoader().load("./assets/mantel.jpeg");
+var material11 = new THREE.MeshLambertMaterial({
+    map: texture11
+});
+var mesita3 = new THREE.Mesh(geometry1, material11);
+mesita3.position.set(0, 1000, 1600);
+mesita3.rotation.x = Math.PI / -2;
+mesita3.receiveShadow = true;
+scene.add(mesita3);
+
+
+const centro=centroNavidad({X:-20,Y:0,Z:-20});
+scene.add(centro);
+centro.position.set(0, 1300, 5000);
+centro.rotation.y = Math.PI / -2;
+centro.scale.set(200, 200, 200);
+
+/////comidita
+
+///chocolate
+const co1=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co1);
+co1.position.set(500, 1300, 7500);
+co1.rotation.y = Math.PI / -2;
+co1.scale.set(50, 50, 50);
+const co2=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co2);
+co2.position.set(500, 1300, 6500);
+co2.rotation.y = Math.PI / -2;
+co2.scale.set(50, 50, 50);
+const co3=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co3);
+co3.position.set(500, 1300, 5500);
+co3.rotation.y = Math.PI / -2;
+co3.scale.set(50, 50, 50);
+const co4=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co4);
+co4.position.set(500, 1300, 4500);
+co4.rotation.y = Math.PI / -2;
+co4.scale.set(50, 50, 50);
+const co5=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co5);
+co5.position.set(500, 1300, 3500);
+co5.rotation.y = Math.PI / -2;
+co5.scale.set(50, 50, 50);
+const co6=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co6);
+co6.position.set(500, 1300, 2500);
+co6.rotation.y = Math.PI / -2;
+co6.scale.set(50, 50, 50);
+///otro lado
+const co7=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co7);
+co7.position.set(-500, 1300, 7500);
+co7.rotation.y = Math.PI / -2;
+co7.scale.set(50, 50, 50);
+const co8=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co8);
+co8.position.set(-500, 1300, 6500);
+co8.rotation.y = Math.PI / -2;
+co8.scale.set(50, 50, 50);
+const co9=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co9);
+co9.position.set(-500, 1300, 5500);
+co9.rotation.y = Math.PI / -2;
+co9.scale.set(50, 50, 50);
+const co10=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co10);
+co10.position.set(-500, 1300, 4500);
+co10.rotation.y = Math.PI / -2;
+co10.scale.set(50, 50, 50);
+const co11=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co11);
+co11.position.set(-500, 1300, 3500);
+co11.rotation.y = Math.PI / -2;
+co11.scale.set(50, 50, 50);
+const co12=tazaChocolate({X:-20,Y:0,Z:-20});
+scene.add(co12);
+co12.position.set(-500, 1300, 2500);
+co12.rotation.y = Math.PI / -2;
+co12.scale.set(50, 50, 50);
+
+const pla=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla);
+pla.position.set(-700, 1300, 2100);
+pla.rotation.y = Math.PI / -2;
+pla.scale.set(60, 60, 60);
+const pla1=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla1);
+pla1.position.set(-700, 1300, 3100);
+pla1.rotation.y = Math.PI / -2;
+pla1.scale.set(60, 60, 60);
+const pla2=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla2);
+pla2.position.set(-700, 1300, 3100);
+pla2.rotation.y = Math.PI / -2;
+pla2.scale.set(60, 60, 60);
+const pla3=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla3);
+pla3.position.set(-700, 1300, 4000);
+pla3.rotation.y = Math.PI / -2;
+pla3.scale.set(60, 60, 60);
+const pla4=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla4);
+pla4.position.set(-700, 1300, 5000);
+pla4.rotation.y = Math.PI / -2;
+pla4.scale.set(60, 60, 60);
+const pla5=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla5);
+pla5.position.set(-700, 1300, 6000);
+pla5.rotation.y = Math.PI / -2;
+pla5.scale.set(60, 60, 60);
+const pla6=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla6);
+pla6.position.set(-700, 1300, 7000);
+pla6.rotation.y = Math.PI / -2;
+pla6.scale.set(60, 60, 60);
+const pla7=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla7);
+pla7.position.set(-700, 1300, 7900);
+pla7.rotation.y = Math.PI / -2;
+pla7.scale.set(60, 60, 60);
+///otrolado
+const pla8=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla8);
+pla8.position.set(700, 1300, 2100);
+pla8.rotation.y = Math.PI / 2;
+pla8.scale.set(60, 60, 60);
+const pla9=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla9);
+pla9.position.set(700, 1300, 3100);
+pla9.rotation.y = Math.PI / 2;
+pla9.scale.set(60, 60, 60);
+const pla10=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla10);
+pla10.position.set(700, 1300, 3100);
+pla10.rotation.y = Math.PI / 2;
+pla10.scale.set(60, 60, 60);
+const pla11=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla11);
+pla11.position.set(700, 1300, 4000);
+pla11.rotation.y = Math.PI / 2;
+pla11.scale.set(60, 60, 60);
+const pla12=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla12);
+pla12.position.set(700, 1300, 5000);
+pla12.rotation.y = Math.PI / 2;
+pla12.scale.set(60, 60, 60);
+const pla13=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla13);
+pla13.position.set(700, 1300, 6000);
+pla13.rotation.y = Math.PI / 2;
+pla13.scale.set(60, 60, 60);
+const pla14=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla14);
+pla14.position.set(700, 1300, 7000);
+pla14.rotation.y = Math.PI / 2;
+pla14.scale.set(60, 60, 60);
+const pla15=mesaNavidad({X:-20,Y:0,Z:-20});
+scene.add(pla15);
+pla15.position.set(700, 1300, 7900);
+pla15.rotation.y = Math.PI / 2;
+pla15.scale.set(60, 60, 60);
+
+/////////
+const co13=pozole1({X:-20,Y:0,Z:-20});
+scene.add(co13);
+co13.position.set(0, 1100, 4000);
+co13.rotation.y = Math.PI / -2;
+co13.scale.set(50, 50, 50);
+
+const co14=comidita({X:-20,Y:0,Z:-20});
+scene.add(co14);
+co14.position.set(0, 1100,6000);
+co14.rotation.y = Math.PI / -2;
+co14.scale.set(50, 50, 50);
+
+const co15=tamal({X:-20,Y:0,Z:-20});
+scene.add(co15);
+co15.position.set(0, 1380,7000);
+co15.rotation.y = Math.PI / -2;
+co15.scale.set(50, 50, 50);
+
+const co16=molef({X:-20,Y:0,Z:-20});
+scene.add(co16);
+co16.position.set(0, 1300,3000);
+co16.rotation.y = Math.PI / -2;
+co16.scale.set(50, 50, 50);
+
+const co17=fruta({X:-20,Y:0,Z:-20});
+scene.add(co17);
+co17.position.set(0, 1300,2000);
+co17.rotation.y = Math.PI / -2;
+co17.scale.set(50, 50, 50);
+
+const co18=ollitaNavidad({X:-20,Y:0,Z:-20});
+scene.add(co18);
+co18.position.set(0, 1300,8000);
+co18.rotation.y = Math.PI / -2;
+co18.scale.set(150, 150, 200);
+
+
+
+/////BOTELLAS
+const B=ESC10({X:-20,Y:0,Z:-20});
+scene.add(B);
+B.position.set(100, 1300,3500);
+B.rotation.y = Math.PI / -2;
+B.scale.set(20, 20, 20);
+
+const B2=ESC10({X:-20,Y:0,Z:-20});
+scene.add(B2);
+B2.position.set(0, 1300,3500);
+B2.rotation.y = Math.PI / -2;
+B2.scale.set(10, 10, 10);
+
+
+const B3=ESC10({X:-20,Y:0,Z:-20});
+scene.add(B3);
+B3.position.set(0, 1300,6500);
+B3.rotation.y = Math.PI / -2;
+B3.scale.set(10, 10, 10);
+
+const B4=ESC10({X:-20,Y:0,Z:-20});
+scene.add(B4);
+B4.position.set(100, 1300,6500);
+B4.rotation.y = Math.PI / -2;
+B4.scale.set(20, 20, 20);
+
+
+// arbol navidad
+const w2=arbol1({X:-20,Y:0,Z:-20});
+scene.add(w2);
+w2.position.set(0,100,-7800);
+//w2.rotation.y =Math.PI/2;
+w2.scale.set(600,600,600);
+
+//// luces
+const l1=luces({X:-20,Y:0,Z:-20});
+scene.add(l1);
+l1.position.set(0,2700,4100);
+//l1.rotation.y =Math.PI/2;
+l1.scale.set(300,300,300);
+
+const l2=luces({X:-20,Y:0,Z:-20});
+scene.add(l2);
+l2.position.set(4400,2700,4100);
+//l1.rotation.y =Math.PI/2;
+l2.scale.set(300,300,300);
+
+const l3=luces({X:-20,Y:0,Z:-20});
+scene.add(l3);
+l3.position.set(-4400,2700,4100);
+//l1.rotation.y =Math.PI/2;
+l3.scale.set(300,300,300);
+
+const l4=luces({X:-20,Y:0,Z:-20});
+scene.add(l4);
+l4.position.set(0,2700,-1890);
+//l1.rotation.y =Math.PI/2;
+l4.scale.set(300,300,300);
+
+const l5=luces({X:-20,Y:0,Z:-20});
+scene.add(l5);
+l5.position.set(4400,2700,-1890);
+//l1.rotation.y =Math.PI/2;
+l5.scale.set(300,300,300);
+
+const l6=luces({X:-20,Y:0,Z:-20});
+scene.add(l6);
+l6.position.set(-4400,2700,-1890);
+//l1.rotation.y =Math.PI/2;
+l6.scale.set(300,300,300);
+
+const l7=luces({X:-20,Y:0,Z:-20});
+scene.add(l7);
+l7.position.set(0,2700,9500);
+//l1.rotation.y =Math.PI/2;s
+l7.scale.set(300,300,300);
+
+const l8=luces({X:-20,Y:0,Z:-20});
+scene.add(l8);
+l8.position.set(4400,2700,9500);
+//l1.rotation.y =Math.PI/2;
+l8.scale.set(300,300,300);
+
+const l9=luces({X:-20,Y:0,Z:-20});
+scene.add(l9);
+l9.position.set(-4400,2700,9500);
+//l1.rotation.y =Math.PI/2;
+l9.scale.set(300,300,300);
+
+const l10=luces({X:-20,Y:0,Z:-20});
+scene.add(l10);
+l10.position.set(-6500,2700,8500);
+l10.rotation.y =Math.PI/2;
+l10.scale.set(150,150,150);
+
+const l11=luces({X:-20,Y:0,Z:-20});
+scene.add(l11);
+l11.position.set(-6500,2700,5700);
+l11.rotation.y =Math.PI/2;
+l11.scale.set(150,150,150);
+const l12=luces({X:-20,Y:0,Z:-20});
+scene.add(l12);
+l12.position.set(6500,2700,8500);
+l12.rotation.y =Math.PI/2;
+l12.scale.set(150,150,150);
+const l13=luces({X:-20,Y:0,Z:-20});
+scene.add(l13);
+l13.position.set(6500,2700,5700);
+l13.rotation.y =Math.PI/2;
+l13.scale.set(150,150,150);
+const l14=luces({X:-20,Y:0,Z:-20});
+scene.add(l14);
+l14.position.set(6500,2700,2500);
+l14.rotation.y =Math.PI/2;
+l14.scale.set(150,150,150);
+const l15=luces({X:-20,Y:0,Z:-20});
+scene.add(l15);
+l15.position.set(6500,2700,100);
+l15.rotation.y =Math.PI/2;
+l15.scale.set(150,150,150);
+const l16=luces({X:-20,Y:0,Z:-20});
+scene.add(l16);
+l16.position.set(-6500,2700,2500);
+l16.rotation.y =Math.PI/2;
+l16.scale.set(150,150,150);
+const l17=luces({X:-20,Y:0,Z:-20});
+scene.add(l17);
+l17.position.set(-6500,2700,100);
+l17.rotation.y =Math.PI/2;
+l17.scale.set(150,150,150);
+const l18=luces({X:-20,Y:0,Z:-20});
+scene.add(l18);
+l18.position.set(-6500,2700,-3500);
+l18.rotation.y =Math.PI/2;
+l18.scale.set(150,150,150);
+const l19=luces({X:-20,Y:0,Z:-20});
+scene.add(l19);
+l19.position.set(-6500,2700,-6500);
+l19.rotation.y =Math.PI/2;
+l19.scale.set(150,150,150);
+const l20=luces({X:-20,Y:0,Z:-20});
+scene.add(l20);
+l20.position.set(6500,2700,-3500);
+l20.rotation.y =Math.PI/2;
+l20.scale.set(150,150,150);
+const l21=luces({X:-20,Y:0,Z:-20});
+scene.add(l21);
+l21.position.set(6500,2700,-6500);
+l21.rotation.y =Math.PI/2;
+l21.scale.set(150,150,150);
+
+
+////piñatas
+
+const p1= EO1({X:-20,Y:0,Z:-20});
+scene.add(p1);
+p1.position.set(-2100,2700,9500);
+//l1.rotation.y =Math.PI/2;
+p1.scale.set(100,100,100);
+
+const p2= EO1({X:-20,Y:0,Z:-20});
+scene.add(p2);
+p2.position.set(2150,2700,9500);
+//l1.rotation.y =Math.PI/2;
+p2.scale.set(120,120,120);
+
+const p4= EO1({X:-20,Y:0,Z:-20});
+scene.add(p4);
+p4.position.set(-2100,2700,-1890);
+//l1.rotation.y =Math.PI/2;
+p4.scale.set(100,100,100);
+
+const p3= EO1({X:-20,Y:0,Z:-20});
+scene.add(p3);
+p3.position.set(2150,2700,-1890);
+//l1.rotation.y =Math.PI/2;
+p3.scale.set(120,120,120);
+
+const piñ3= pinatita({X:-20,Y:0,Z:-20});
+scene.add(piñ3);
+piñ3.position.set(0,2100,0);
+//l1.rotation.y =Math.PI/2;
+piñ3.scale.set(250,250,250);
+
+////nacimiento
+
+const n=naci({X:-20,Y:0,Z:-20});
+scene.add(n);
+n.position.set(4500,350,-7200);
+//l1.rotation.y =Math.PI/2;
+n.scale.set(200,200,200);
+
+////corona
+
+const c1= E11({X:-20,Y:0,Z:-20});
+scene.add(c1);
+c1.position.set(6300,2900,-5000);
+c1.rotation.y =Math.PI/-2;
+c1.scale.set(50,50,50);
+
+const c2= E11({X:-20,Y:0,Z:-20});
+scene.add(c2);
+c2.position.set(-6300,2900,-5000);
+c2.rotation.y =Math.PI/2;
+c2.scale.set(50,50,50);
+
+const c3= E11({X:-20,Y:0,Z:-20});
+scene.add(c3);
+c3.position.set(-6300,2900,1000);
+c3.rotation.y =Math.PI/2;
+c3.scale.set(50,50,50);
+
+const c4= E11({X:-20,Y:0,Z:-20});
+scene.add(c4);
+c4.position.set(6300,2900,1000);
+c4.rotation.y =Math.PI/-2;
+c4.scale.set(50,50,50);
+
+const c5= E11({X:-20,Y:0,Z:-20});
+scene.add(c5);
+c5.position.set(-6300,2900,7000);
+c5.rotation.y =Math.PI/2;
+c5.scale.set(50,50,50);
+
+const c6= E11({X:-20,Y:0,Z:-20});
+scene.add(c6);
+c6.position.set(6300,2900,7000);
+c6.rotation.y =Math.PI/-2;
+c6.scale.set(50,50,50);
+
+
+/// regalo
+const r1= E18({X:-20,Y:0,Z:-20});
+scene.add(r1);
+r1.position.set(900,700,-5000);
+//r1.rotation.y =Math.PI/-2;
+r1.scale.set(150,150,150);
+
+const r2= E19({X:-20,Y:0,Z:-20});
+scene.add(r2);
+r2.position.set(-500,500,-5000);
+//r1.rotation.y =Math.PI/-2;
+r2.scale.set(100,100,100);
+
+const r3= E20({X:-20,Y:0,Z:-20});
+scene.add(r3);
+r3.position.set(-1000,300,-4000);
+//r1.rotation.y =Math.PI/-2;
+r3.scale.set(50,50,50);
+
+const r4= E21({X:-20,Y:0,Z:-20});
+scene.add(r4);
+r4.position.set(2000,500,-5000);
+//r1.rotation.y =Math.PI/-2;
+r4.scale.set(100,100,100);
+
+const r5= E21({X:-20,Y:0,Z:-20});
+scene.add(r5);
+r5.position.set(-1800,500,-5500);
+//r1.rotation.y =Math.PI/-2;
+r5.scale.set(150,150,150);
+
+const r6= E18({X:-20,Y:0,Z:-20});
+scene.add(r6);
+r6.position.set(-500,300,-4000);
+//r1.rotation.y =Math.PI/-2;
+r6.scale.set(50,50,50);
+
+
+/// cohetes
+const co= coheteNavidad({X:-20,Y:0,Z:-20});
+scene.add(co);
+co.position.set(-5000,7000,-4000);
+//r1.rotation.y =Math.PI/-2;
+co.scale.set(250,250,250);
+
+////bancoo
+const ban= banco({X:-20,Y:0,Z:-20});
+scene.add(ban);
+ban.position.set(6000,50,-2000);
+ban.rotation.y =Math.PI/-2;
+ban.scale.set(300,300,300);
+const no= nochebuena({X:-20,Y:0,Z:-20});
+scene.add(no);
+no.position.set(6000,1300,-2000);
+no.rotation.y =Math.PI/-2;
+no.scale.set(200,200,200);
+
+const ban1= banco({X:-20,Y:0,Z:-20});
+scene.add(ban1);
+ban1.position.set(-6000,50,-2000);
+ban1.rotation.y =Math.PI/2;
+ban1.scale.set(300,300,300);
+const no1= nochebuena({X:-20,Y:0,Z:-20});
+scene.add(no1);
+no1.position.set(-6000,1300,-2000);
+no1.rotation.y =Math.PI/2;
+no1.scale.set(200,200,200);
+const ban2= banco({X:-20,Y:0,Z:-20});
+scene.add(ban2);
+ban2.position.set(-6000,50,4000);
+ban2.rotation.y =Math.PI/2;
+ban2.scale.set(300,300,300);
+const no3= nochebuena({X:-20,Y:0,Z:-20});
+scene.add(no3);
+no3.position.set(6000,1300,4000);
+no3.rotation.y =Math.PI/-2;
+no3.scale.set(200,200,200);
+const ban3= banco({X:-20,Y:0,Z:-20});
+scene.add(ban3);
+ban3.position.set(6000,50,4000);
+ban3.rotation.y =Math.PI/-2;
+ban3.scale.set(300,300,300);
+const no4= nochebuena({X:-20,Y:0,Z:-20});
+scene.add(no4);
+no4.position.set(-6000,1300,4000);
+no4.rotation.y =Math.PI/2;
+no4.scale.set(200,200,200);
+
+
+////varitas
+const v= E09({X:-20,Y:0,Z:-20});
+scene.add(v);
+v.position.set(850,500,-200);
+v.rotation.y =Math.PI/-2;
+v.scale.set(50,50,50);
+
+////dulces
+const d= dulces({X:-20,Y:0,Z:-20});
+scene.add(d);
+d.position.set(0,2100,0);
+//r1.rotation.y =Math.PI/-2;
+d.scale.set(50,50,50);
+
+const d1= dulces({X:-20,Y:0,Z:-20});
+scene.add(d1);
+d1.position.set(0,2600,0);
+//r1.rotation.y =Math.PI/-2;
+d1.scale.set(50,50,50);
+
+const d2= dulces({X:-20,Y:0,Z:-20});
+scene.add(d2);
+d2.position.set(0,1600,0);
+//r1.rotation.y =Math.PI/-2;
+d2.scale.set(50,50,50);
+
+const d3= dulces({X:-20,Y:0,Z:-20});
+scene.add(d3);
+d3.position.set(0,1000,0);
+//r1.rotation.y =Math.PI/-2;
+d3.scale.set(50,50,50);
+
+const d4= dulces({X:-20,Y:0,Z:-20});
+scene.add(d4);
+d4.position.set(0,500,0);
+//r1.rotation.y =Math.PI/-2;
+d4.scale.set(50,50,50);
+
+const d5 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d5);
+d5.position.set(-300, 200, 200);
+d5.rotation.set(0.3, 0.5, 0.8);
+d5.scale.set(50,50,50);
+
+const d6 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d6);
+d6.position.set(250, 200, -150);
+d6.rotation.set(0.8, 1.2, 0.2);
+d6.scale.set(50,50,50);
+
+const d7 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d7);
+d7.position.set(100, 200, 300);
+d7.rotation.set(1.1, 0.4, 0.7);
+d7.scale.set(50,50,50);
+
+const d8 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d8);
+d8.position.set(-150, 200, -250);
+d8.rotation.set(0.5, 2.0, 1.2);
+d8.scale.set(50,50,50);
+
+const d9 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d9);
+d9.position.set(350, 200, 100);
+d9.rotation.set(1.5, 0.8, 0.3);
+d9.scale.set(50,50,50);
+
+const d10 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d10);
+d10.position.set(-400, 200, -100);
+d10.rotation.set(0.5, 1.3, 0.8);
+d10.scale.set(50,50,50);
+
+const d11 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d11);
+d11.position.set(400, 200, -300);
+d11.rotation.set(1.2, 0.5, 0.3);
+d11.scale.set(50,50,50);
+
+const d12 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d12);
+d12.position.set(-200, 200, 400);
+d12.rotation.set(0.7, 1.5, 0.9);
+d12.scale.set(50,50,50);
+
+const d13 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d13);
+d13.position.set(500, 200, 250);
+d13.rotation.set(1.4, 0.8, 0.5);
+d13.scale.set(50,50,50);
+
+const d14 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d14);
+d14.position.set(-500, 200, 300);
+d14.rotation.set(0.9, 1.1, 0.4);
+d14.scale.set(50,50,50);
+
+const d15 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d15);
+d15.position.set(150, 200, -450);
+d15.rotation.set(1.3, 0.6, 1.0);
+d15.scale.set(50,50,50);
+
+const d16 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d16);
+d16.position.set(-350, 200, -400);
+d16.rotation.set(0.4, 1.7, 0.6);
+d16.scale.set(50,50,50);
+
+const d17 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d17);
+d17.position.set(300, 200, 450);
+d17.rotation.set(1.0, 0.9, 1.3);
+d17.scale.set(50,50,50);
+
+const d18 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d18);
+d18.position.set(-550, 200, -200);
+d18.rotation.set(0.6, 1.4, 0.7);
+d18.scale.set(50,50,50);
+
+const d19 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d19);
+d19.position.set(550, 200, -450);
+d19.rotation.set(1.5, 0.3, 0.8);
+d19.scale.set(50,50,50);
+
+const d20 = dulces({X:-20,Y:0,Z:-20});
+scene.add(d20);
+d20.position.set(0, 200, -550);
+d20.rotation.set(0.8, 1.6, 0.5);
+d20.scale.set(50,50,50);
+
+
+///humanitos
+
+//// no se mueve
+const hu3=personajeuno({X:-20,Y:0,Z:-20});
+scene.add(hu3);
+hu3.position.set(-3150,100,220);
+//hu3.rotation.y =Math.PI/-2;
+hu3.scale.set(200,200,200);
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////// MOVIMIENTO
+
+
+const uno=perso1({X:50, Y:0, Z:50});
+scene.add(uno);
+uno.position.set(-4000,100,5000);
+uno.rotation.y =Math.PI/2;
+uno.scale.set(200,200,200);
+
+const dos=personajee({X:50, Y:0, Z:50});
+scene.add(dos);
+dos.position.set(6000,100,900);
+dos.rotation.y =Math.PI/-8;
+dos.scale.set(200,200,200);
+
+const tres=sentado({X:50, Y:0, Z:50});
+scene.add(tres);
+tres.position.set(1400,100,3100);
+tres.rotation.y =Math.PI/-2;
+tres.scale.set(200,200,200);
+
+const cuatro=sentadodos({X:50, Y:0, Z:50});
+scene.add(cuatro);
+cuatro.position.set(-1400,100,6800);
+cuatro.rotation.y =Math.PI/2;
+cuatro.scale.set(200,200,200);
+
+const cinco=personajedos({X:50, Y:0, Z:50});
+scene.add(cinco);
+cinco.position.set(-3800,100,900);
+cinco.rotation.y =Math.PI/2;
+cinco.scale.set(200,200,200);
+
+
+const uno1=persone({X:50, Y:0, Z:50});
+scene.add(uno1);
+uno1.position.set(0, 100, -1890);
+uno1.scale.set(150, 150, 150);
+uno1.castShadow = true;
+
+const dos1=perso1({X:50, Y:0, Z:50});
+scene.add(dos1);
+dos1.position.set(950,100,220);
+dos1.rotation.y =Math.PI/-2;
+dos1.scale.set(150,150,150);
+
+const tres1=personajee({X:50, Y:0, Z:50});
+scene.add(tres1);
+tres1.position.set(-950,100,220);
+tres1.rotation.y =Math.PI/2;
+tres1.scale.set(150,150,150);
+
+const cuatro1=perrito({X:50, Y:0, Z:50});
+scene.add(cuatro1);
+cuatro1.position.set(4000,100,5000);
+cuatro1.rotation.y =Math.PI/2;
+cuatro1.scale.set(200,200,200);
+
+const cinco1=perrito({X:50, Y:0, Z:50});
+scene.add(cinco1);
+cinco1.position.set(-4000,50,-3000);
+cinco1.rotation.y =Math.PI/4;
+cinco1.scale.set(200,200,200);
+
+
+
+    // Inician las interacciones //
+        //Se añade el "evento" mouse arriba, mouse se retira, click
+uno.addEventListener('mouseover', (event) => {
+    document.body.style.cursor = 'pointer';
+    uno.scale.set(250,250,250);
+});
+
+uno.addEventListener('mouseout', (event) => {
+    document.body.style.cursor = 'default';
+    uno.scale.set(200,200,200);
+});
+
+uno.addEventListener('click', (event) => {
+
+    var coords = {
+        x: camera.position.x,
+        y: camera.position.y,
+        z: camera.position.z
+    };
+
+    new TWEEN.Tween(coords)
+    .to({x:-3000, y:1800, z:5000}, 2000)
+    .onUpdate(() => {
+        camera.position.set(coords.x,coords.y,coords.z);
+    })
+    .start();
+
+});
+
+dos.addEventListener('mouseover', (event) => {
+    document.body.style.cursor = 'pointer';
+    dos.scale.set(250,250,250)
+});
+
+dos.addEventListener('mouseout', (event) => {
+    document.body.style.cursor = 'default';
+    dos.scale.set(200,200,200);
+});
+
+dos.addEventListener('click', (event) => {
+
+    var coords = {
+        x: camera.position.x,
+        y: camera.position.y,
+        z: camera.position.z
+    };
+
+    new TWEEN.Tween(coords)
+    .to({x:6000, y:1800, z:1500}, 900)
+    .onUpdate(() => {
+        camera.position.set(coords.x,coords.y,coords.z);
+    })
+    .start();
+
+});
+
+tres.addEventListener('mouseover', (event) => {
+    document.body.style.cursor = 'pointer';
+    tres.scale.set(250,250,250);
+});
+
+tres.addEventListener('mouseout', (event) => {
+    document.body.style.cursor = 'default';
+    tres.scale.set(200,200,200);
+});
+
+tres.addEventListener('click', (event) => {
+
+    var coords = {
+        x: camera.position.x,
+        y: camera.position.y,
+        z: camera.position.z
+    };
+
+    new TWEEN.Tween(coords)
+    .to({x:1000, y:1800, z:3100}, 2000)
+    .onUpdate(() => {
+        camera.position.set(coords.x,coords.y,coords.z);
+    })
+    .start();
+
+});
+
+
+
+cuatro.addEventListener('mouseover', (event) => {
+    document.body.style.cursor = 'pointer';
+    cuatro.scale.set(250,250,250);
+});
+
+cuatro.addEventListener('mouseout', (event) => {
+    document.body.style.cursor = 'default';
+    cuatro.scale.set(200,200,200);
+});
+
+cuatro.addEventListener('click', (event) => {
+
+    var coords = {
+        x: camera.position.x,
+        y: camera.position.y,
+        z: camera.position.z
+    };
+
+    new TWEEN.Tween(coords)
+    .to({x:-1000, y:1800, z:6800}, 2000)
+    .onUpdate(() => {
+        camera.position.set(coords.x,coords.y,coords.z);
+    })
+    .start();
+
+});
+
+cinco.addEventListener('mouseover', (event) => {
+    document.body.style.cursor = 'pointer';
+    cinco.scale.set(250,250,250);
+});
+
+cinco.addEventListener('mouseout', (event) => {
+    document.body.style.cursor = 'default';
+    cinco.scale.set(200,200,200);
+});
+
+cinco.addEventListener('click', (event) => {
+
+    var coords = {
+        x: camera.position.x,
+        y: camera.position.y,
+        z: camera.position.z
+    };
+
+    new TWEEN.Tween(coords)
+    .to({x:-3400, y:1800, z:900}, 2000)
+    .onUpdate(() => {
+        camera.position.set(coords.x,coords.y,coords.z);
+    })
+    .start();
+
+});
+
+
+uno1.addEventListener('mouseover', (event) => {
+    document.body.style.cursor = 'pointer';
+    uno1.scale.set(200,200,200);
+});
+
+uno1.addEventListener('mouseout', (event) => {
+    document.body.style.cursor = 'default';
+    uno1.scale.set(150,150,150);
+});
+
+uno1.addEventListener('click', (event) => {
+
+    var coords = {
+        x: camera.position.x,
+        y: camera.position.y,
+        z: camera.position.z
+    };
+
+    new TWEEN.Tween(coords)
+    .to({x:0, y:1000, z:-1790}, 2000)
+    .onUpdate(() => {
+        camera.position.set(coords.x,coords.y,coords.z);
+    })
+    .start();
+
+});
+
+
+dos1.addEventListener('mouseover', (event) => {
+    document.body.style.cursor = 'pointer';
+    dos1.scale.set(200,200,200);
+});
+
+dos1.addEventListener('mouseout', (event) => {
+    document.body.style.cursor = 'default';
+    dos1.scale.set(150,150,150);
+});
+
+dos1.addEventListener('click', (event) => {
+
+    var coords = {
+        x: camera.position.x,
+        y: camera.position.y,
+        z: camera.position.z
+    };
+
+    new TWEEN.Tween(coords)
+    .to({x:800, y:1000, z:220}, 2000)
+    .onUpdate(() => {
+        camera.position.set(coords.x,coords.y,coords.z);
+    })
+    .start();
+
+});
+
+
+tres1.addEventListener('mouseover', (event) => {
+    document.body.style.cursor = 'pointer';
+    tres1.scale.set(200,200,200);
+});
+
+tres1.addEventListener('mouseout', (event) => {
+    document.body.style.cursor = 'default';
+    tres1.scale.set(150,150,150);
+});
+
+tres1.addEventListener('click', (event) => {
+
+    var coords = {
+        x: camera.position.x,
+        y: camera.position.y,
+        z: camera.position.z
+    };
+
+    new TWEEN.Tween(coords)
+    .to({x:-800, y:1000, z:220}, 2000)
+    .onUpdate(() => {
+        camera.position.set(coords.x,coords.y,coords.z);
+    })
+    .start();
+
+});
+const peri1=perrito({X:-20,Y:0,Z:-20});
+scene.add(peri1);
+peri1.position.set(4000,100,5000);
+peri1.rotation.y =Math.PI/2;
+peri1.scale.set(200,200,200);
+
+cuatro1.addEventListener('mouseover', (event) => {
+    document.body.style.cursor = 'pointer';
+    cuatro1.scale.set(250,250,250);
+});
+
+cuatro1.addEventListener('mouseout', (event) => {
+    document.body.style.cursor = 'default';
+    cuatro1.scale.set(200,200,200);
+});
+
+cuatro1.addEventListener('click', (event) => {
+
+    var coords = {
+        x: camera.position.x,
+        y: camera.position.y,
+        z: camera.position.z
+    };
+
+    new TWEEN.Tween(coords)
+    .to({x:4000, y:600, z:4200}, 2000)
+    .onUpdate(() => {
+        camera.position.set(coords.x,coords.y,coords.z);
+    })
+    .start();
+
+});
+
+cinco1.addEventListener('mouseover', (event) => {
+    document.body.style.cursor = 'pointer';
+    cinco1.scale.set(250,250,250);
+});
+
+cinco1.addEventListener('mouseout', (event) => {
+    document.body.style.cursor = 'default';
+    cinco1.scale.set(200,200,200);
+});
+
+cinco1.addEventListener('click', (event) => {
+
+    var coords = {
+        x: camera.position.x,
+        y: camera.position.y,
+        z: camera.position.z
+    };
+
+    new TWEEN.Tween(coords)
+    .to({x:-3000, y:500, z:-3500}, 2000)
+    .onUpdate(() => {
+        camera.position.set(coords.x,coords.y,coords.z);
+    })
+    .start();
+
+});
+
+        
+//////// FIN INTERACCION
+
+        /////////
+        interactionManager.add(uno); ////////////// Añadir el elemento que se quiere animar al interactionmanager, si no se respetan las interacciones
+        interactionManager.add(dos);
+        interactionManager.add(tres);
+        interactionManager.add(cuatro);
+        interactionManager.add(cinco);
+        interactionManager.add(uno1); ////////////// Añadir el elemento que se quiere animar al interactionmanager, si no se respetan las interacciones
+        interactionManager.add(dos1);
+        interactionManager.add(tres1);
+        interactionManager.add(cuatro1);
+        interactionManager.add(cinco1);  
+
+//// CRUZ CENTRAL QUE SIRVE DE GUIA
+        var geometryx = new THREE.BoxGeometry(.0075, .05, .075);
+        var materialx = new THREE.MeshNormalMaterial({side:THREE.DoubleSide});
+        var meshx = new THREE.Mesh(geometryx, materialx);
+        meshx.position.set(0,0,-1);
+
+        var geometryx2 = new THREE.BoxGeometry(.05, .0075, .075);
+        var meshx2 = new THREE.Mesh(geometryx2, materialx);
+        meshx2.position.set(0,0,-1);
+        scene.add( camera );
+        camera.add( meshx, meshx2 );
+
+
+
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+    //🪄🪄 Animación - 
+
+ TWEEN.update()  //se agrega la transición del tween a functionrender para que genere la animación el movimiento suave
+
+    interactionManager.update();////// sedebe actualizar el interaction manager en las animaciones
+
+      //🪄🪄 Animación - 
+  
+      //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+      //controls.update();
+
+      //Llamado para renderizar y volver a llamar a la misma función (render)
+      renderer.render(scene, camera);
+      requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>
